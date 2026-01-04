@@ -1,0 +1,43 @@
+/*
+ * Spring Boot integrated Gradle build file
+ */
+
+plugins {
+    // Spring Boot plugin
+    id 'org.springframework.boot' version '3.2.2'
+
+    // Manages dependency versions automatically
+    id 'io.spring.dependency-management' version '1.1.4'
+
+    // Java support
+    id 'java'
+}
+
+group = 'org.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // ===== SPRING BOOT CORE =====
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // ===== WEB (REST APIs, Tomcat) =====
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // ===== TESTING =====
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
